@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease-in;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fact-box.color-1 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .fact-box.color-2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .fact-box.color-3 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .fact-box.color-4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .fact-box.color-5 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .fact-counter {
+            color: #ccc;
+            font-size: 0.85em;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Fun Facts</h1>
+        <p class="subtitle">Click the button to discover something amazing!</p>
+        
+        <div class="fact-box" id="factBox">
+            Click the button to get started!
+        </div>
+
+        <button onclick="showNewFact()">New Fact</button>
+        
+        <div class="fact-counter">
+            <span id="factCount">0</span> facts discovered
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "🐙 Octopuses have three hearts - two pump blood to the gills, one pumps blood to the rest of the body!",
+            "🌍 Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still edible!",
+            "🧠 Your brain uses 20% of your body's energy while only making up 2% of your body weight.",
+            "🦁 A group of flamingos is called a 'flamboyance'.",
+            "🍌 Bananas are berries, but strawberries aren't - strawberries are actually a type of rose!",
+            "⚡ Lightning is about 5 times hotter than the surface of the sun.",
+            "🐢 Sea turtles cry salt water to filter out excess salt from their diet.",
+            "🌙 The Moon is slowly drifting away from Earth at about 1.5 inches per year.",
+            "🦑 Squids have rectangular pupils to help them see in the deep ocean.",
+            "🍕 Americans eat approximately 350 slices of pizza per second!",
+            "🧩 Your nose can remember up to 50,000 different scents.",
+            "🐛 Butterflies taste with their feet to know whether the leaf they sit on is good to lay eggs on.",
+            "🌻 Sunflowers are heliotropic - they track the sun's movement across the sky!",
+            "🎺 The first alarm clock could only ring at 4 AM.",
+            "💎 Diamonds rain on Jupiter and Saturn.",
+            "🐠 Fish can drown if kept underwater too long without oxygen.",
+            "🌳 Trees communicate with each other through an underground network called the 'Wood Wide Web'.",
+            "🦘 Kangaroos cannot walk backwards, which is why they're on the Australian coat of arms!",
+            "🧊 Antarctica is the largest desert in the world.",
+            "🎨 You use 17 facial muscles to smile but 43 to frown.",
+            "🦴 Your skeleton is replaced approximately every 10 years.",
+            "🌈 Cows have best friends and they can be stressed if separated.",
+            "🎪 Penguins propose to their mates with a pebble!",
+            "🚀 Space is only 66 miles away - that's where the Kármán line defines the edge of space.",
+            "🧬 Your DNA is 60% the same as a banana!"
+        ];
+
+        let factCount = 0;
+
+        function getRandomColor() {
+            const colors = ['color-1', 'color-2', 'color-3', 'color-4', 'color-5'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function showNewFact() {
+            const factBox = document.getElementById('factBox');
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            
+            // Remove old color class
+            factBox.className = 'fact-box';
+            
+            // Add new random color
+            factBox.classList.add(getRandomColor());
+            
+            // Update fact text
+            factBox.textContent = facts[randomIndex];
+            
+            // Increment counter
+            factCount++;
+            document.getElementById('factCount').textContent = factCount;
+        }
+
+        // Show a fact when page loads
+        window.addEventListener('load', showNewFact);
+    </script>
+</body>
+</html>
